@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Sneha 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Cute font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffe6f0, #ffd6eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: #fff;
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 25px 60px rgba(255, 105, 180, 0.25);
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+    }
+
+    h1 {
+      color: #db2777;
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    h2 {
+      color: #ec4899;
+      font-size: 28px;
+      margin: 20px 0 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 16px 40px;
+      border-radius: 999px;
+      border: none;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    #yes {
+      background: #ec4899;
+      color: white;
+      position: relative;
+      z-index: 2;
+    }
+
+    #yes:hover {
+      transform: scale(1.08);
+    }
+
+    #no {
+      background: #fff;
+      color: #db2777;
+      border: 2px solid #f9a8d4;
+      position: absolute;
+      left: 50%;
+      top: 60px;
+      transform: translateX(-50%);
+    }
+
+    .hint {
+      font-size: 14px;
+      margin-top: 20px;
+      color: #f472b6;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background music -->
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2023/02/28/audio_9f77b6cfd6.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <h1>Hey Sneha 💖</h1>
+    <p>I have something really important to ask you…</p>
+    <h2>Will you be my Valentine? 🌸</h2>
+
+    <div class="buttons">
+      <button id="yes">YES 💕</button>
+      <button id="no">NO 🙈</button>
+    </div>
+
+    <div class="hint">(Try clicking No… I dare you 😌)</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const container = document.querySelector(".container");
+
+    noBtn.addEventListener("mouseenter", () => {
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      // Replace everything with only the final message
+      container.innerHTML = `
+        <h2>
+          Sneha, you make my days brighter, my smiles wider, and my heart happier 💗  
+          I’d love nothing more than to call you mine.  
+          <br><br>
+          Will you stay with me and make countless memories together? 🌹
+        </h2>
+      `;
+
+      confetti({
+        particleCount: 150,
+        spread: 90,
+        origin: { y: 0.6 }
+      });
+    });
+
+    // Floating hearts generator
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }, 500);
+  </script>
+
+</body>
+</html>
